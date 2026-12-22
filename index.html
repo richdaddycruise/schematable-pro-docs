@@ -166,7 +166,7 @@ jobs:
     stage('SchemaTable Audit') {
       steps {
         powershell '''
-          &amp; "F:\\Epic\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe" `
+          &amp; "${env:UE_ROOT}\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe" `
             "${env:WORKSPACE}\\MyGame.uproject" `
             -run=SchemaTableAudit -FailOn=Error `
             -ExportHtml="Saved\\CI\\SchemaAudit.html" `
